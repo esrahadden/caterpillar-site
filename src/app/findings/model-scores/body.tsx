@@ -282,7 +282,7 @@ export default function ScoresBody() {
         <header className="space-y-6">
           <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">Caterpillar model lab · full scores</p>
           <h1 className="text-4xl md:text-6xl font-heading font-bold tracking-tight text-white leading-tight max-w-4xl">
-            We tested 24 AI models on{' '}
+            We tested 25 AI models on{' '}
             <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">real business work</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl leading-relaxed">
@@ -342,6 +342,9 @@ export default function ScoresBody() {
             Added Nov 13: Qwen 4 Max Preview, still a preview model, run on a Qwen Cloud plan. It came within 0.01 of the top
             score on the harder round, but lost points on round 1 client emails for adding details that weren't in the notes.
             In round 4, 3 of its 6 slide-deck scripts crashed on small bugs.
+          </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Nov 30: Inkling 2 Mini from Thinking Machines, an open-weights model (Apache 2.0), run through OpenRouter. It is fast and very cheap, and about level with Qwen3.8 27B rather than ahead of it. It sometimes thought until it hit the 16,000-token limit and never answered (5 legal tasks, 2 office files and 1 harder writing task); those count as 0. In the office-admin test it deleted a calendar event it was told to protect, and in our hard trap tasks it drafted a reply to a look-alike scam sender in both runs.
           </p>
         </Section>
 
@@ -424,6 +427,9 @@ export default function ScoresBody() {
             Added Nov 13: Qwen 4 Max Preview came 2nd, and both of its video clips were rated ready to post. It runs on a Qwen
             Cloud plan with no per-prompt cost, so it is left out of the cost charts.
           </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Nov 30: Inkling 2 Mini wrote image prompts only. The video generator every other writer used (Kling v3.0 Std) is no longer on OpenRouter, so its overall score covers the 6 images alone and isn&apos;t strictly comparable.
+          </p>
           <div className="grid md:grid-cols-2 gap-4">
             {[
               ['Does a writer help?', 'Yes, mostly on the re-roll rate. The best writers beat the raw brief by 0.3–0.4 points, and raised the share of postable results from 67% of images and 50% of clips to 75–100%.'],
@@ -452,6 +458,9 @@ export default function ScoresBody() {
             per-run cost, so it is left out of the cost charts. On a larger 20-exercise Polyglot set it passed 90% original and
             95% reworded.
           </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Nov 30: Inkling 2 Mini scored 5.00 on the hard agentic jobs and 4.83 in one reply, but passed only 3 of the 8 original Polyglot exercises and 5 of the 8 reworded ones. Six puzzles on a larger 20-exercise set got no code at all, because it thought until the token limit; those count as 0.
+          </p>
 
           <h3 className="text-2xl font-heading font-bold text-white pt-4">SWE-bench Verified: real GitHub issues</h3>
           <p className="text-gray-400 max-w-3xl leading-relaxed">
@@ -468,6 +477,9 @@ export default function ScoresBody() {
             Added Nov 13. Qwen 4 Max Preview ran with the same bash-only agent as the other models, run on a Qwen Cloud plan
             with no per-run cost. On 5 newer issues it fixed 3, tying Opus 5.5 and GPT-6 Sol. An earlier run through Qwen
             Code gave the same scores.
+          </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Nov 30: Inkling 2 Mini fixed 1 of the 5 issues and 0 of 5 newer ones. On 8 of the 10 it hit the 75-step limit without submitting a fix.
           </p>
         </Section>
 
