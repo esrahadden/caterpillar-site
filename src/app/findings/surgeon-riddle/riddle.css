@@ -57,14 +57,14 @@
 .riddle-section .take strong.bad{color:var(--coral)}
 
 /* result grid */
-.riddle-section .grid{width:100%;border-collapse:collapse;font-size:14px;align-self:start}
-.riddle-section .grid caption{text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-bottom:8px}
-.riddle-section .grid th,.riddle-section .grid td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:middle}
-.riddle-section .grid tr:last-child th,.riddle-section .grid tr:last-child td{border-bottom:0}
-.riddle-section .grid th{color:var(--text);padding-right:12px}
-.riddle-section .grid th small{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.riddle-section .runs-table{width:100%;border-collapse:collapse;font-size:14px;align-self:start}
+.riddle-section .runs-table caption{text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-bottom:8px}
+.riddle-section .runs-table th,.riddle-section .runs-table td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:middle}
+.riddle-section .runs-table tr:last-child th,.riddle-section .runs-table tr:last-child td{border-bottom:0}
+.riddle-section .runs-table th{color:var(--text);padding-right:12px}
+.riddle-section .runs-table th small{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .riddle-section .runs{display:flex;gap:6px;align-items:center}
-.riddle-section .grid td.count{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.riddle-section .runs-table td.count{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
 
 /* fix table */
 .riddle-section .fixes{width:100%;border-collapse:collapse;font-size:14px}
