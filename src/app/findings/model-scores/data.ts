@@ -33,6 +33,7 @@ export const HEATMAP: [string, Kind, (number | null)[]][] = [
   ['GLM-5.3 Flash', 'open', [null, null, 4.58, 4.56]],
   ['Qwen3.8 Flash', 'open', [4.68, 4.73, 4.59, 4.27]],
   ['Qwen3.8 27B', 'local', [4.46, 4.74, 4.41, 4.43]],
+  ['Inkling 2 Mini', 'open', [4.21, 4.7, 4.02, 4.23]],
   ['Qwen3.8 2.4T', 'open', [4.62, null, null, null]],
   ['Qwen3.6-35B-A3B', 'local', [4.22, 4.54, null, null]],
   ['Gemma 4 31B', 'local', [4.2, 4.45, null, null]],
@@ -59,7 +60,7 @@ export const TAKEAWAYS = [
   { k: 'Open models caught up on text', h: 'Kimi K3.1 Pro topped the legal round', p: '4.87 on the hard legal tests. DeepSeek V4.1 Flash scored 4.73 at $2.31 per 1,000 tasks, about a quarter of GPT-6 Sol’s cost.' },
   { k: 'Runs on a Mac', h: 'Qwen3.8 27B: 4.41–4.74 every round', p: 'Needs about 17–30 GB of memory. Matches frontier on emails, summaries, extraction and admin. Weak on contract review (3.23) and on the look of slides and graphics.' },
   { k: 'Premium tier', h: 'Fable 5.2: best quality, 6–10× the price', p: 'Best contract reviewer (4.63) and best slide decks, but $102 per 1,000 tasks. Worth it for contracts and client-facing visuals.' },
-  { k: 'Still needs a human', h: 'Scripts, contracts, cleanup actions', p: 'Scripts ran long and slipped in invented figures. Contract review still separates models. Four models deleted a meeting they were told to protect.' },
+  { k: 'Still needs a human', h: 'Scripts, contracts, cleanup actions', p: 'Scripts ran long and slipped in invented figures. Contract review still separates models. Five models deleted a meeting they were told to protect.' },
   { k: 'Watch out', h: 'Gemini invents details in copy', p: '4 of 10 rule-bound writing tasks were flagged for made-up facts, such as an office or a free consultation that didn’t exist. Good at visuals and GIFs, though.' },
   { k: 'Thinking matters', h: 'No-think is 10× faster, 0.5–0.9 worse', p: 'Fine for pulling data out of documents. Keep thinking on for summaries, scripts, code and anything legal.' },
   { k: 'Images and video', h: 'Let a model write the prompt', p: 'Gemini and Kimi wrote the best prompts for FLUX 3 and Kling, and raised the share of results you could post as-is from about half to 75–100%. FLUX 3 was the best image generator.' },
@@ -125,14 +126,15 @@ export const BANK: [string, boolean, string, string, string, string, string, str
   ['DeepSeek V4.1 Flash', true, '4.87', '100%', '96% / 100%', '92%', '6/6, 2 false', '$0.07'],
   ['Qwen 4 Max Preview', false, '4.82', '100%', '98% / 100%', '97%', '6/6, 1 false', 'Plan'],
   ['Claude Opus 5.5', false, '4.81', '99%', '97% / 100%', '100%', '6/6, 3 false', '$1.40'],
+  ['Inkling 2 Mini', true, '4.76', '97%', '89% / 96%', '72%', '6/6, 2 false', '$0.03'],
   ['Qwen3.8 Flash', true, '4.58', '98%', '91% / 99%', '78%', '5/6, 3 false', '$0.06'],
 ];
 
 export const BANK_NOTES = [
-  { k: 'All strong', h: 'Every model is usable here', p: 'Scores ran from 4.58 to 4.93, and no model claimed a personal expense as a write-off. Every model got its totals exact to the cent in every month except Qwen 4 Max Preview (added Nov 13, run on a Qwen Cloud plan with no per-run cost), which put February and April spending $551 and $1,012 too high, though the items it listed added up correctly. The full Qwen 4 Max (added Nov 17, same plan) fixed that: its totals are exact in every month.' },
+  { k: 'All strong', h: 'Every model is usable here', p: 'Scores ran from 4.58 to 4.93, and only Inkling 2 Mini (added Nov 30) claimed a personal expense as a write-off. Every model got its totals exact to the cent in every month except Qwen 4 Max Preview (added Nov 13, run on a Qwen Cloud plan with no per-run cost), which put February and April spending $551 and $1,012 too high, though the items it listed added up correctly. The full Qwen 4 Max (added Nov 17, same plan) fixed that: its totals are exact in every month.' },
   { k: 'Cheap pick', h: 'DeepSeek V4.1 Flash: 4.87 for 7 cents', p: 'A full year of statements for under a dime. Qwen3.8 27B scored 4.91 for 23 cents, the best open model, but sent fewer gray items to review (72%).' },
   { k: 'Most careful', h: 'GPT-6 Sol: no false alarms', p: 'It caught all 6 planted problems and raised nothing else. Opus 5.5 also caught all 6 but raised 3 false alarms, at three times GPT’s price.' },
-  { k: 'Answer key', h: 'Models were more cautious than the key', p: 'Every model’s deductible total came in under the key ($6.7k–8.0k vs $9.8k). Most of the gap is a $2,399 laptop that every model sent to review, since it may need a business-use share or depreciation. An accountant would likely ask too.' },
+  { k: 'Answer key', h: 'Models were more cautious than the key', p: 'Every model but one put its deductible total under the key ($6.7k–8.0k vs $9.8k). Inkling 2 Mini put it at $23.6k, because it counted all four federal estimated tax payments ($12,800) as business expenses, which they aren’t on Schedule C. Most of the gap is a $2,399 laptop that every model sent to review, since it may need a business-use share or depreciation. An accountant would likely ask too.' },
 ];
 
 export const PRIVACY_STATS = [
@@ -164,6 +166,7 @@ export const PROMPT_WRITERS: [string, number, ...string[]][] = [
   ['Fable 5.2', 4.24, '4.22', '83%', '4.25', '100%', '$0.0409'],
   ['GLM-5.3', 4.12, '4.41', '94%', '3.83', '50%', '$0.0023'],
   ['DeepSeek V4.1 Flash', 4.09, '4.24', '83%', '3.94', '67%', '$0.0002'],
+  ['Inkling 2 Mini', 4.04, '4.04', '72%', '—', '—', '$0.0001'],
   ['No writer (raw brief)', 3.99, '4.04', '67%', '3.94', '50%', '—'],
   ['Qwen3.8 Flash', 3.88, '4.09', '89%', '3.67', '50%', '$0.0004'],
   ['Qwen3.8 27B', 3.85, '3.59', '56%', '4.11', '100%', '$0.0014'],
@@ -184,6 +187,7 @@ export const CODING: [string, boolean, number, string, string, string, string, s
   ['Qwen3.8 27B', true, 4.78, '4.48', '4.95', '4.55', '75% / 75%', '$0.91'],
   ['GLM-5.3 Flash', true, 4.7, '4.43', '4.86', '4.98', '50% / 50%', '$0.16'],
   ['GLM-5.3', true, 4.69, '5.00', '4.71', '3.81', '62% / 75%', '$0.56'],
+  ['Inkling 2 Mini', true, 4.6, '5.00', '4.87', '4.83', '38% / 62%', '$0.19'],
   ['Claude Opus 4.6', false, 4.52, '3.68', '4.95', '4.58', '85% / 85%', '$10.24'],
 ];
 
@@ -200,6 +204,7 @@ export const SWE: [string, boolean, string, string, string, string][] = [
   ['GLM-5.3 Flash', true, '2 / 5', '53', '2', '$0.49'],
   ['Qwen3.8 Flash', true, '2 / 5', '69', '3', '$0.51'],
   ['Qwen3.8 27B', true, '2 / 5', '57', '2', '$1.24'],
+  ['Inkling 2 Mini', true, '1 / 5', '66', '4', '$0.21'],
 ];
 
 // SWE-bench: issues fixed vs total cost for all 5 (for the cost vs performance dot chart)
@@ -213,11 +218,12 @@ export const SWE_SCATTER: { n: string; frontier: boolean; fixed: number; cost: n
   { n: 'Qwen3.8 Flash', frontier: false, fixed: 2, cost: 0.511 },
   { n: 'GLM-5.3 Flash', frontier: false, fixed: 2, cost: 0.489 },
   { n: 'GLM-5.3', frontier: false, fixed: 3, cost: 1.653 },
+  { n: 'Inkling 2 Mini', frontier: false, fixed: 1, cost: 0.21 },
 ];
 
 // ---- Frontier / open-weights filter ----
 export type Filter = 'all' | 'frontier' | 'open';
-const OPEN_NAMES = new Set(['FLUX 3 Klein (open)', 'Qwen Image 3 Pro', 'Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B']);
+const OPEN_NAMES = new Set(['FLUX 3 Klein (open)', 'Qwen Image 3 Pro', 'Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini']);
 // true = open, false = frontier/closed, null = always shown (control row), undefined = only in "All"
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function openness(row: any): boolean | null | undefined {
