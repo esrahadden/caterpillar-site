@@ -1,5 +1,5 @@
 /* Glass redesign: dusk-to-dawn haze, frosted glass panels, 3D creature lane.
-   Every rule is scoped under .gl so /scores and /privacy keep their own look. */
+   Every rule is scoped under .gl so /findings/model-scores and /privacy keep their own look. */
 .gl {
   color-scheme: dark;
   --night: #07061a;
