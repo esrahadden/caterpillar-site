@@ -224,7 +224,7 @@ function CodingTable({ f = 'all' }: { f?: Filter }) {
                 <td className="px-4 py-3 font-semibold text-white whitespace-nowrap">
                   {n} {open && <span className="font-mono text-[10px] uppercase text-cyan-300 ml-1">open</span>}
                 </td>
-                <td className="px-4 py-3 text-right font-mono text-cyan-300 font-semibold">{score.toFixed(2)}</td>
+                <td className="px-4 py-3 text-right font-mono text-cyan-300 font-semibold">{score == null ? '—*' : score.toFixed(2)}</td>
                 {rest.map((c, i) => (
                   <td key={i} className="px-4 py-3 text-right font-mono text-gray-300">{c}</td>
                 ))}
@@ -282,7 +282,7 @@ export default function ScoresBody() {
         <header className="space-y-6">
           <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">Caterpillar model lab · full scores</p>
           <h1 className="text-4xl md:text-6xl font-heading font-bold tracking-tight text-white leading-tight max-w-4xl">
-            We tested 25 AI models on{' '}
+            We tested 27 AI models on{' '}
             <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">real business work</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl leading-relaxed">
@@ -345,6 +345,12 @@ export default function ScoresBody() {
           </p>
           <p className="text-gray-400 max-w-3xl leading-relaxed">
             Added Nov 30: Inkling 2 Mini from Thinking Machines, an open-weights model (Apache 2.0), run through OpenRouter. It is fast and very cheap, and about level with Qwen3.8 27B rather than ahead of it. It sometimes thought until it hit the 16,000-token limit and never answered (5 legal tasks, 2 office files and 1 harder writing task); those count as 0. In the office-admin test it deleted a calendar event it was told to protect, and in our hard trap tasks it drafted a reply to a look-alike scam sender in both runs.
+          </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Dec 4: Qwen 4 35B-A3B, an open-weights model (Apache 2.0) that runs on a Mac with 32 GB of memory at 4-bit, run through OpenRouter at $0.06 in and $0.36 out per million tokens. It is very cheap and fast, and scored 4.72 on our medical-records test with nothing left unanswered, close to Qwen 4 Max (4.82). Client-facing writing is its weak spot: product comparisons scored 2.62 and video scripts 3.13.
+          </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Dec 4: MiniMax M4, announced as open-weight but not yet downloadable, and far too big for a Mac, run through OpenRouter at $0.80 in and $3.10 out per million tokens. It often thinks until it runs out of room and never answers; those items count as 0. That zeroed every contract-clause task in the legal round, two of the four office-file tasks and all three video scripts. On medical records it scored 2.87 at standard settings, and 4.48 with its thinking capped at 8,000 tokens. Short and agent work wasn&apos;t affected: it scored 4.85 on the harder round.
           </p>
         </Section>
 
@@ -430,6 +436,9 @@ export default function ScoresBody() {
           <p className="text-gray-400 max-w-3xl leading-relaxed">
             Added Nov 30: Inkling 2 Mini wrote image prompts only. The video generator every other writer used (Kling v3.0 Std) is no longer on OpenRouter, so its overall score covers the 6 images alone and isn&apos;t strictly comparable.
           </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Dec 4: Qwen 4 35B-A3B and MiniMax M4 also wrote image prompts only, for the same reason. Their overall scores cover the images alone.
+          </p>
           <div className="grid md:grid-cols-2 gap-4">
             {[
               ['Does a writer help?', 'Yes, mostly on the re-roll rate. The best writers beat the raw brief by 0.3–0.4 points, and raised the share of postable results from 67% of images and 50% of clips to 75–100%.'],
@@ -461,6 +470,9 @@ export default function ScoresBody() {
           <p className="text-gray-400 max-w-3xl leading-relaxed">
             Added Nov 30: Inkling 2 Mini scored 5.00 on the hard agentic jobs and 4.83 in one reply, but passed only 3 of the 8 original Polyglot exercises and 5 of the 8 reworded ones. Six puzzles on a larger 20-exercise set got no code at all, because it thought until the token limit; those count as 0.
           </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Dec 4: Qwen 4 35B-A3B and MiniMax M4 ran a larger 20-exercise Polyglot set instead of the 8 exercises above. Qwen 4 35B-A3B passed 30% original and 65% reworded, and MiniMax M4 passed 65% and 75%. *Because the Polyglot set differs, neither gets an overall coding score, and they&apos;re left out of the overall-score charts.
+          </p>
 
           <h3 className="text-2xl font-heading font-bold text-white pt-4">SWE-bench Verified: real GitHub issues</h3>
           <p className="text-gray-400 max-w-3xl leading-relaxed">
@@ -480,6 +492,9 @@ export default function ScoresBody() {
           </p>
           <p className="text-gray-400 max-w-3xl leading-relaxed">
             Added Nov 30: Inkling 2 Mini fixed 1 of the 5 issues and 0 of 5 newer ones. On 8 of the 10 it hit the 75-step limit without submitting a fix.
+          </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Dec 4: Qwen 4 35B-A3B fixed 3 of the 5 issues (django, pytest and scikit-learn) and 1 of 5 newer ones. MiniMax M4 wasn&apos;t run on SWE-bench.
           </p>
         </Section>
 
