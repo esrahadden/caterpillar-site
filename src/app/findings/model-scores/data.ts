@@ -42,7 +42,7 @@ export const HEATMAP: [string, Kind, (number | null)[]][] = [
   ['Mistral Large 4', 'open', [null, null, 4.39, null]],
   ['LongCat 2.0', 'open', [null, null, 4.39, null]],
   ['MiniMax M3', 'open', [null, null, 4.37, null]],
-  ['MiniMax M4', 'api', [3.47, 4.85, 3.95, 3.52]],
+  ['MiniMax M4', 'open', [3.47, 4.85, 3.95, 3.52]],
   ['gpt-oss-120b', 'open', [3.53, 4.22, null, null]],
   ['Qwen3.5-122B', 'open', [3.99, null, null, null]],
   ['Nemotron-3 Super', 'open', [3.65, null, null, null]],
@@ -124,7 +124,7 @@ export const JOBS: { group: string; rows: { job: string; best: string; value: st
 export const BANK: [string, boolean, string, string, string, string, string, string][] = [
   ['GPT-6 Sol', false, '4.93', '98%', '94% / 100%', '100%', '6/6, 0 false', '$0.43'],
   ['Qwen3.8 27B', true, '4.91', '100%', '95% / 100%', '72%', '6/6, 1 false', '$0.23'],
-  ['MiniMax M4', false, '4.89', '98%', '86% / 100%', '97%', '6/6, 0 false', '—'],
+  ['MiniMax M4', true, '4.89', '98%', '86% / 100%', '97%', '6/6, 0 false', '$0.28'],
   ['Qwen 4 Max', false, '4.88', '99%', '98% / 100%', '97%', '6/6, 2 false', 'Plan'],
   ['DeepSeek V4.1 Flash', true, '4.87', '100%', '96% / 100%', '92%', '6/6, 2 false', '$0.07'],
   ['Qwen 4 35B-A3B', true, '4.84', '98%', '89% / 99%', '100%', '6/6, 1 false', '$0.03'],
@@ -179,8 +179,8 @@ export const PROMPT_WRITERS: [string, number, ...string[]][] = [
   ['GPT-6 Sol', 3.76, '3.86', '92%', '3.67', '75%', '$0.0036'],
 ];
 
-// model, open?, overall, hard agentic, agentic coding, one-shot, polyglot orig/reworded, $ round
-export const CODING: [string, boolean, number, string, string, string, string, string][] = [
+// model, open?, overall (null = not comparable, see note), hard agentic, agentic coding, one-shot, polyglot orig/reworded, $ round
+export const CODING: [string, boolean, number | null, string, string, string, string, string][] = [
   ['Claude Opus 5.5', false, 5.0, '5.00', '5.00', '5.00', '100% / 100%', '$4.65'],
   ['Gemini 4 Argon', false, 4.99, '4.93', '5.00', '5.00', '100% / 100%', '$2.40'],
   ['GPT-6 Sol', false, 4.98, '4.93', '5.00', '4.97', '88% / 100%', '$1.75'],
@@ -191,12 +191,12 @@ export const CODING: [string, boolean, number, string, string, string, string, s
   ['DeepSeek V4.1 Flash', true, 4.87, '4.87', '4.94', '4.58', '75% / 88%', '$0.46'],
   ['Claude Opus 5', false, 4.87, '5.00', '5.00', '4.58', '100% / 95%', '$9.34'],
   ['Qwen3.8 27B', true, 4.78, '4.48', '4.95', '4.55', '75% / 75%', '$0.91'],
-  ['MiniMax M4', false, 4.72, '4.93', '5.00', '4.50', '—', '—'],
   ['GLM-5.3 Flash', true, 4.7, '4.43', '4.86', '4.98', '50% / 50%', '$0.16'],
   ['GLM-5.3', true, 4.69, '5.00', '4.71', '3.81', '62% / 75%', '$0.56'],
-  ['Qwen 4 35B-A3B', true, 4.69, '4.67', '4.94', '4.58', '—', '—'],
   ['Inkling 2 Mini', true, 4.6, '5.00', '4.87', '4.83', '38% / 62%', '$0.19'],
   ['Claude Opus 4.6', false, 4.52, '3.68', '4.95', '4.58', '85% / 85%', '$10.24'],
+  ['MiniMax M4', true, null, '4.93', '5.00', '4.50', '—', '$0.70'],
+  ['Qwen 4 35B-A3B', true, null, '4.67', '4.94', '4.58', '—', '$0.13'],
 ];
 
 // model, open?, fixed, avg steps, hit limit, cost
@@ -232,7 +232,7 @@ export const SWE_SCATTER: { n: string; frontier: boolean; fixed: number; cost: n
 
 // ---- Frontier / open-weights filter ----
 export type Filter = 'all' | 'frontier' | 'open';
-const OPEN_NAMES = new Set(['FLUX 3 Klein (open)', 'Qwen Image 3 Pro', 'Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini', 'Qwen 4 35B-A3B']);
+const OPEN_NAMES = new Set(['FLUX 3 Klein (open)', 'Qwen Image 3 Pro', 'Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini', 'Qwen 4 35B-A3B', 'MiniMax M4']);
 // true = open, false = frontier/closed, null = always shown (control row), undefined = only in "All"
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function openness(row: any): boolean | null | undefined {

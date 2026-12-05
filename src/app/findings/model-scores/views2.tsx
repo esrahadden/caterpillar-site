@@ -11,7 +11,7 @@ const FO_LEGEND = [
 ];
 const money = (s: string) => Number(s.replace('$', ''));
 const OPEN_IMAGE = new Set(['FLUX 3 Klein (open)', 'Qwen Image 3 Pro']);
-const OPEN_WRITERS = new Set(['Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini', 'Qwen 4 35B-A3B']);
+const OPEN_WRITERS = new Set(['Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini', 'Qwen 4 35B-A3B', 'MiniMax M4']);
 
 export function HeatmapLines({ f = 'all' }: { f?: Filter }) {
   const lines = useSel(HEATMAP, f).filter(([, , s]) => s.filter((v) => v != null).length >= 2).map(([n, k, s]) => ({ label: n, color: KIND_HEX[k], values: s }));
@@ -34,7 +34,7 @@ export function HeatmapSpider({ f = 'all' }: { f?: Filter }) {
 }
 
 export function CodingSpider({ f = 'all' }: { f?: Filter }) {
-  const items = useSel(CODING, f).map(([n, open, , hard, ag, one, poly]) => ({
+  const items = useSel(CODING, f).filter((r) => r[6].includes('/')).map(([n, open, , hard, ag, one, poly]) => ({
     label: n,
     sub: open ? 'Open weights' : 'Frontier',
     color: open ? CYAN : PURPLE,
@@ -77,7 +77,7 @@ export function WriterValue({ f = 'all' }: { f?: Filter }) {
 }
 
 export function CodingValue({ f = 'all' }: { f?: Filter }) {
-  const items = useSel(CODING, f).filter((r) => r[7].startsWith('$')).map(([n, open, s, , , , , cost]) => ({ label: n, score: s, cost: money(cost), color: open ? CYAN : PURPLE, scoreText: s.toFixed(2), costText: cost }));
+  const items = useSel(CODING, f).filter((r) => r[2] != null && r[7].startsWith('$')).map(([n, open, s, , , , , cost]) => ({ label: n, score: s as number, cost: money(cost), color: open ? CYAN : PURPLE, scoreText: (s as number).toFixed(2), costText: cost }));
   return <ValueChart items={items} legend={FO_LEGEND} />;
 }
 

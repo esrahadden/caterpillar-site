@@ -224,7 +224,7 @@ function CodingTable({ f = 'all' }: { f?: Filter }) {
                 <td className="px-4 py-3 font-semibold text-white whitespace-nowrap">
                   {n} {open && <span className="font-mono text-[10px] uppercase text-cyan-300 ml-1">open</span>}
                 </td>
-                <td className="px-4 py-3 text-right font-mono text-cyan-300 font-semibold">{score.toFixed(2)}</td>
+                <td className="px-4 py-3 text-right font-mono text-cyan-300 font-semibold">{score == null ? '—*' : score.toFixed(2)}</td>
                 {rest.map((c, i) => (
                   <td key={i} className="px-4 py-3 text-right font-mono text-gray-300">{c}</td>
                 ))}
@@ -350,7 +350,7 @@ export default function ScoresBody() {
             Added Dec 4: Qwen 4 35B-A3B, an open-weights model (Apache 2.0) that runs on a Mac with 32 GB of memory at 4-bit, run through OpenRouter at $0.06 in and $0.36 out per million tokens. It is very cheap and fast, and scored 4.72 on our medical-records test with nothing left unanswered, close to Qwen 4 Max (4.82). Client-facing writing is its weak spot: product comparisons scored 2.62 and video scripts 3.13.
           </p>
           <p className="text-gray-400 max-w-3xl leading-relaxed">
-            Added Dec 4: MiniMax M4, a cloud-only model (its weights aren&apos;t released), run through OpenRouter at $0.80 in and $3.10 out per million tokens. It often thinks until it runs out of room and never answers; those items count as 0. That zeroed every contract-clause task in the legal round, two of the four office-file tasks and all three video scripts. On medical records it scored 2.87 at standard settings, and 4.48 with its thinking capped at 8,000 tokens. Short and agent work wasn&apos;t affected: it scored 4.85 on the harder round.
+            Added Dec 4: MiniMax M4, announced as open-weight but not yet downloadable, and far too big for a Mac, run through OpenRouter at $0.80 in and $3.10 out per million tokens. It often thinks until it runs out of room and never answers; those items count as 0. That zeroed every contract-clause task in the legal round, two of the four office-file tasks and all three video scripts. On medical records it scored 2.87 at standard settings, and 4.48 with its thinking capped at 8,000 tokens. Short and agent work wasn&apos;t affected: it scored 4.85 on the harder round.
           </p>
         </Section>
 
@@ -469,6 +469,9 @@ export default function ScoresBody() {
           </p>
           <p className="text-gray-400 max-w-3xl leading-relaxed">
             Added Nov 30: Inkling 2 Mini scored 5.00 on the hard agentic jobs and 4.83 in one reply, but passed only 3 of the 8 original Polyglot exercises and 5 of the 8 reworded ones. Six puzzles on a larger 20-exercise set got no code at all, because it thought until the token limit; those count as 0.
+          </p>
+          <p className="text-gray-400 max-w-3xl leading-relaxed">
+            Added Dec 4: Qwen 4 35B-A3B and MiniMax M4 ran a larger 20-exercise Polyglot set instead of the 8 exercises above. Qwen 4 35B-A3B passed 30% original and 65% reworded, and MiniMax M4 passed 65% and 75%. *Because the Polyglot set differs, neither gets an overall coding score, and they&apos;re left out of the overall-score charts.
           </p>
 
           <h3 className="text-2xl font-heading font-bold text-white pt-4">SWE-bench Verified: real GitHub issues</h3>

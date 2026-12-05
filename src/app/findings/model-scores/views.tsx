@@ -11,7 +11,7 @@ const FO_LEGEND = [
 ];
 const money = (s: string) => Number(s.replace('$', ''));
 const OPEN_IMAGE = new Set(['FLUX 3 Klein (open)', 'Qwen Image 3 Pro']);
-const OPEN_WRITERS = new Set(['Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini', 'Qwen 4 35B-A3B']);
+const OPEN_WRITERS = new Set(['Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini', 'Qwen 4 35B-A3B', 'MiniMax M4']);
 
 // ---- Every model, every round ----
 function avg(s: (number | null)[]) {
@@ -114,11 +114,11 @@ export function WriterDots({ f = 'all' }: { f?: Filter }) {
 
 // ---- Coding ----
 export function CodingBars({ f = 'all' }: { f?: Filter }) {
-  const rows = useSel(CODING, f).map(([n, open, s]) => ({ label: n, value: s, color: open ? CYAN : PURPLE }));
+  const rows = useSel(CODING, f).filter((r) => r[2] != null).map(([n, open, s]) => ({ label: n, value: s as number, color: open ? CYAN : PURPLE }));
   return <BarChart rows={rows} min={4} max={5} legend={FO_LEGEND} />;
 }
 export function CodingDots({ f = 'all' }: { f?: Filter }) {
-  const pts = useSel(CODING, f).filter((r) => r[7].startsWith('$')).map(([n, open, s, , , , , cost]) => ({ label: `${n} · ${cost}`, x: money(cost), y: s, color: open ? CYAN : PURPLE }));
+  const pts = useSel(CODING, f).filter((r) => r[2] != null && r[7].startsWith('$')).map(([n, open, s, , , , , cost]) => ({ label: `${n} · ${cost}`, x: money(cost), y: s as number, color: open ? CYAN : PURPLE }));
   return <ScatterChart points={pts} xLabel="Cost for the whole coding round (log scale)" yLabel="Overall score" yMin={4.4} yMax={5.05} xTicks={[0.2, 0.5, 1, 2, 5, 10]} legend={FO_LEGEND} yFormat={(v) => v.toFixed(2)} />;
 }
 
