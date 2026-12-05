@@ -3,9 +3,9 @@ import ScoresBody from './body';
 import { PicksProvider } from './picks';
 
 export const metadata: Metadata = {
-  title: 'AI Model Comparison: 25 Models Tested | Caterpillar AI Consulting',
+  title: 'AI Model Comparison: 27 Models Tested | Caterpillar AI Consulting',
   description:
-    'We tested 25 AI models on small-business work: client emails, call summaries, legal reading, admin, images, video and code. See how each one scored.',
+    'We tested 27 AI models on small-business work: client emails, call summaries, legal reading, admin, images, video and code. See how each one scored.',
 };
 
 export default function Scores() {

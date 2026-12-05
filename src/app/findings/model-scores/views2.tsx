@@ -11,7 +11,7 @@ const FO_LEGEND = [
 ];
 const money = (s: string) => Number(s.replace('$', ''));
 const OPEN_IMAGE = new Set(['FLUX 3 Klein (open)', 'Qwen Image 3 Pro']);
-const OPEN_WRITERS = new Set(['Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini']);
+const OPEN_WRITERS = new Set(['Kimi K3.1 Pro', 'GLM-5.3', 'DeepSeek V4.1 Flash', 'Qwen3.8 Flash', 'Qwen3.8 27B', 'Inkling 2 Mini', 'Qwen 4 35B-A3B']);
 
 export function HeatmapLines({ f = 'all' }: { f?: Filter }) {
   const lines = useSel(HEATMAP, f).filter(([, , s]) => s.filter((v) => v != null).length >= 2).map(([n, k, s]) => ({ label: n, color: KIND_HEX[k], values: s }));
