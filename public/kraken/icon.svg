@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Silas Kraken Count icon">
+  <rect width="512" height="512" rx="96" fill="#65d9ff"/>
+  <circle cx="256" cy="278" r="132" fill="#ff7aa8"/>
+  <circle cx="208" cy="244" r="24" fill="#162238"/>
+  <circle cx="304" cy="244" r="24" fill="#162238"/>
+  <path d="M200 306c35 35 76 35 112 0" fill="none" stroke="#162238" stroke-width="22" stroke-linecap="round"/>
+  <path d="M122 382c26-40 68-51 111-32" fill="none" stroke="#ff7aa8" stroke-width="42" stroke-linecap="round"/>
+  <path d="M390 382c-26-40-68-51-111-32" fill="none" stroke="#ff7aa8" stroke-width="42" stroke-linecap="round"/>
+  <path d="M171 414c15-46 54-71 98-66" fill="none" stroke="#ff7aa8" stroke-width="36" stroke-linecap="round"/>
+  <path d="M341 414c-15-46-54-71-98-66" fill="none" stroke="#ff7aa8" stroke-width="36" stroke-linecap="round"/>
+  <circle cx="194" cy="235" r="8" fill="#fff"/>
+  <circle cx="290" cy="235" r="8" fill="#fff"/>
+</svg>
