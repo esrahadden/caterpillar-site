@@ -10,8 +10,8 @@
     radial-gradient(45% 25% at 92% 38%,rgba(63,143,219,.2),transparent 70%),
     transparent;
   padding-block:88px 96px;
-  padding-left:max(20px,env(safe-area-inset-left,0px));
-  padding-right:max(20px,env(safe-area-inset-right,0px));;display:block}
+  /* side gutter comes from the site's .wrap */
+  padding-inline:0;display:block}
 .gl .privacy-study .ps-wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
 .gl .privacy-study .intro{display:flex;flex-direction:column;gap:18px;max-width:760px}
 .gl .privacy-study .sim{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:rgba(179,174,203,.14);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
@@ -88,4 +88,11 @@
   .gl .privacy-study .take{grid-template-columns:minmax(0,1fr)}
   .gl .privacy-study .cost{text-align:left}
   .gl .privacy-study .models li,.gl .privacy-study .axis{grid-template-columns:96px minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .gl .privacy-study .chart{margin-left:28px}
+  .gl .privacy-study .xl{margin-left:28px}
+  .gl .privacy-study .grp{gap:4px}
+  .gl .privacy-study .bar span{font-size:12px}
+  .gl .privacy-study .chart.big .bar span{font-size:24px}
 }
