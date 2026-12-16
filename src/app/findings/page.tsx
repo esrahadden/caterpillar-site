@@ -17,6 +17,12 @@ type Finding = { title: string; text: string; href: string; kind: string };
 const findings: Finding[] = [
   {
     kind: 'Experiment',
+    title: 'A privacy section removes the worry, but it doesn’t win the sale',
+    text: 'We asked 75 AI small-business owner personas to read our consulting offer with and without a privacy section. Privacy worries dropped every time. Bookings didn’t move.',
+    href: '/findings/privacy-section-study',
+  },
+  {
+    kind: 'Experiment',
     title: 'We changed one word in a famous riddle',
     text: 'Seven AI models, four versions of the surgeon riddle: which ones read the question and which recalled the answer they already knew.',
     href: '/findings/surgeon-riddle',

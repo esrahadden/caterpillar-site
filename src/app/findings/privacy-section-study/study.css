@@ -1,0 +1,91 @@
+/* Privacy-section study: Rams's design (rams/projects/2026-12-15-mirofish-privacy-graphic/page/section.html), scoped under .privacy-study.
+   Copy and numbers are Feynman-checked; edit only with them. Red Hat Mono is not self-hosted, so mono falls back to the system mono. */
+.gl .privacy-study{--night:#07061a; --violet:#7f2bff; --blue:#3f8fdb; --mint:#00e5b5;
+  --text:#f3f1fb; --dim:#b3aecb; --faint:#8a85a6; --line:rgba(255,255,255,.12); --glass:rgba(255,255,255,.055);
+  --display:var(--font-display),"Red Hat Display",ui-sans-serif,system-ui,sans-serif;
+  --body:var(--font-text),"Red Hat Text",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,Menlo,monospace;font-family:var(--body);font-size:16px;line-height:1.6;color:var(--text)}
+.gl .privacy-study{background:
+    radial-gradient(60% 30% at 10% 2%,rgba(127,43,255,.42),transparent 70%),
+    radial-gradient(45% 25% at 92% 38%,rgba(63,143,219,.2),transparent 70%),
+    transparent;
+  padding-block:88px 96px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));;display:block}
+.gl .privacy-study .ps-wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.gl .privacy-study .intro{display:flex;flex-direction:column;gap:18px;max-width:760px}
+.gl .privacy-study .sim{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:rgba(179,174,203,.14);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.gl .privacy-study .sim i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+.gl .privacy-study h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.gl .privacy-study h1 em{font-style:normal;color:var(--mint)}
+.gl .privacy-study .lede{color:var(--dim);font-size:18px;margin:0;max-width:62ch}
+.gl .privacy-study .block{display:flex;flex-direction:column;gap:20px}
+.gl .privacy-study .label{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:0}
+.gl .privacy-study h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0;text-wrap:balance}
+.gl .privacy-study .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.gl .privacy-study .method li{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.gl .privacy-study .method b{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.2}
+.gl .privacy-study .method span{color:var(--dim);font-size:15.5px;line-height:1.5}
+.gl .privacy-study .legend{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;font-weight:600;list-style:none;margin:0;padding:0}
+.gl .privacy-study .legend li{display:flex;align-items:center;gap:8px}
+.gl .privacy-study .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.gl .privacy-study .sw.a{background:var(--violet)}
+.gl .privacy-study .sw.b{background:var(--mint)}
+.gl .privacy-study .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gl .privacy-study .ps-panel{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);min-width:0}
+.gl .privacy-study .ps-panel h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;margin:0}
+.gl .privacy-study .tag{align-self:flex-start;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.gl .privacy-study .tag.n{background:rgba(179,174,203,.16);color:var(--text)}
+.gl .privacy-study .tag.y{background:rgba(0,229,181,.14);color:var(--mint)}
+.gl .privacy-study .note{color:var(--dim);font-size:15.5px;margin:0}
+.gl .privacy-study .note b{color:var(--text)}
+.gl .privacy-study .chart{position:relative;height:240px;margin:28px 0 0 36px;border-bottom:1px solid rgba(255,255,255,.3);display:flex;align-items:flex-end}
+.gl .privacy-study .ticks{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.gl .privacy-study .ticks li{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.gl .privacy-study .ticks span{position:absolute;right:calc(100% + 8px);top:-10px;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.gl .privacy-study .grp{flex:1;height:100%;display:flex;justify-content:center;align-items:flex-end;gap:6px;position:relative}
+.gl .privacy-study .bar{position:relative;border-radius:7px 7px 0 0;width:clamp(18px,4vw,34px)}
+.gl .privacy-study .bar.a{background:var(--violet)}
+.gl .privacy-study .bar.b{background:var(--mint)}
+.gl .privacy-study .bar span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl .privacy-study .chart.big .bar{width:clamp(70px,14vw,130px)}
+.gl .privacy-study .chart.big .bar span{font-family:var(--display);font-size:24px;line-height:1.1;text-align:center}
+.gl .privacy-study .chart.big .bar small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--dim)}
+.gl .privacy-study .xl{display:flex;margin-left:36px;color:var(--dim);font-size:14px;font-weight:600}
+.gl .privacy-study .xl span{flex:1;text-align:center}
+.gl .privacy-study .gaps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;margin:0;padding:0}
+.gl .privacy-study .gaps li{font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.07);border-radius:8px;padding:2px 10px;font-size:15px}
+.gl .privacy-study .rule{list-style:none;margin:0;padding:0}
+.gl .privacy-study .rule li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.gl .privacy-study .rule li:first-child{border-top:0;padding-top:4px}
+.gl .privacy-study .rule p{margin:0;font-weight:600;line-height:1.35}
+.gl .privacy-study .rule small{display:block;font-weight:400;color:var(--dim);font-size:14.5px;margin-top:3px;font-variant-numeric:tabular-nums}
+.gl .privacy-study .no{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;padding:4px 12px;border-radius:999px;background:rgba(179,174,203,.16)}
+.gl .privacy-study .verdict{margin-top:auto;background:rgba(255,255,255,.06);border-radius:12px;padding:14px 18px;font-size:16px}
+.gl .privacy-study .verdict b{font-family:var(--display)}
+.gl .privacy-study .models{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.gl .privacy-study .models li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 14px;align-items:center}
+.gl .privacy-study .models .name{font-weight:600;font-size:15px}
+.gl .privacy-study .track{position:relative;height:28px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%)}
+.gl .privacy-study .track::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:rgba(255,255,255,.45)}
+.gl .privacy-study .mbar{position:absolute;top:0;height:100%;background:var(--blue);border-radius:5px}
+.gl .privacy-study .mbar span{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl .privacy-study .models .sub{grid-column:2;color:var(--dim);font-size:13.5px;line-height:1.4}
+.gl .privacy-study .axis{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px}
+.gl .privacy-study .axis div{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.gl .privacy-study .take{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-top:1px solid var(--line);padding-top:32px}
+.gl .privacy-study .take p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.15;text-wrap:balance}
+.gl .privacy-study .take p em{font-style:normal;color:var(--mint)}
+.gl .privacy-study .cost{text-align:right;color:var(--dim);font-size:14.5px;line-height:1.4}
+.gl .privacy-study .cost b{display:block;font-family:var(--display);font-size:32px;color:var(--text)}
+.gl .privacy-study .caveats{color:var(--dim);font-size:15px;max-width:80ch;margin:-28px 0 0}
+.gl .privacy-study .caveats b{color:var(--text)}
+@media (max-width:760px){
+  .gl .privacy-study{padding-block:56px 64px}
+  .gl .privacy-study .ps-wrap{gap:44px}
+  .gl .privacy-study .pair{grid-template-columns:minmax(0,1fr)}
+  .gl .privacy-study .ps-panel{padding:22px 20px}
+  .gl .privacy-study .take{grid-template-columns:minmax(0,1fr)}
+  .gl .privacy-study .cost{text-align:left}
+  .gl .privacy-study .models li,.gl .privacy-study .axis{grid-template-columns:96px minmax(0,1fr)}
+}
