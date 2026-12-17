@@ -72,4 +72,25 @@ export const COLLECTIONS: Collection[] = [
       'Never paste client data, passwords or anything under NDA into a handoff.',
     ],
   },
+  {
+    slug: 'get-it-done',
+    name: 'Get it done',
+    blurb: 'Attach photos of a messy space (or paste a to-do list) and get a phone-friendly game with timers, XP and levels that gets it done.',
+    steps: [
+      {
+        title: 'Turn any mess or to-do list into a game',
+        sub: 'Attach your photos (or paste your list), then paste this.',
+        prompts: [
+          {
+            label: 'Mess to game',
+            text: "I've attached photos of [what I'm putting off: my office, my car, my garage]. (If this is a to-do list instead, it's pasted below.) Vibe code me a game that gets this finished.\n\nBuild it as a single HTML file that opens in my phone's browser. No install.\n\n1. Look at the photos (or list) and break the job into 15 to 30 small tasks, each doable in 5 minutes or less. Name each one specifically from what you see, like \"clear the left side of the desk\", not \"tidy up\". Order them: easy wins first, then the biggest-payoff areas.\n2. Show me ONE task at a time. Big button to start, a visible countdown timer (default 5 minutes), a \"done\" button, a \"skip\" button, and a \"too big, split it\" button.\n3. Make finishing feel great: XP for every task, levels, a streak counter, combo bonuses for finishing tasks back to back, a daily quest, and a boss level for the hardest area. Show a progress bar for the whole space.\n4. Make it addictive, like Candy Crush: juicy animations, confetti, satisfying sounds (with a mute button), surprise bonus rewards, and a \"one more task?\" prompt after every win.\n5. Make it easy for a brain that gets overwhelmed: no walls of text, no guilt for skipping, and a 2-minute \"just start\" mode.\n6. Save my progress in the browser so I can close it and come back.\n\nAsk me at most two questions before you build. If something is unclear, pick a sensible default and go.",
+          },
+        ],
+      },
+    ],
+    tips: [
+      'Swap the part in [brackets] for whatever you are putting off.',
+      'No photos? Paste your to-do list under the prompt instead.',
+    ],
+  },
 ];
