@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/findings/model-scores`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/findings/surgeon-riddle`, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${BASE}/findings/privacy-section-study`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${BASE}/findings/offer-test`, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${BASE}/findings/harness-scores`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/prompts`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/connect`, changeFrequency: 'yearly', priority: 0.5 },
