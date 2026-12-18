@@ -1,0 +1,133 @@
+/* Offer test: Rams's design (rams/projects/2026-12-18-offer-test-page/section.html), scoped under .offer-test.
+   Copy and numbers are verbatim from Rams's section; edit only with him. Red Hat Mono is not self-hosted, so mono falls back to the system mono. */
+.gl .offer-test{--night:#07061a; --violet:#7f2bff; --blue:#3f8fdb; --mint:#00e5b5;
+  --text:#f3f1fb; --dim:#b3aecb; --faint:#8a85a6; --line:rgba(255,255,255,.12); --glass:rgba(255,255,255,.055);
+  --display:var(--font-display),"Red Hat Display",ui-sans-serif,system-ui,sans-serif;
+  --body:var(--font-text),"Red Hat Text",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,Menlo,monospace;font-family:var(--body);font-size:16px;line-height:1.6;color:var(--text)}
+.gl .offer-test{background:
+    radial-gradient(60% 30% at 10% 2%,rgba(127,43,255,.42),transparent 70%),
+    radial-gradient(45% 25% at 92% 38%,rgba(63,143,219,.2),transparent 70%),
+    transparent;
+  padding-block:88px 96px;
+  /* side gutter comes from the site's .wrap */
+  padding-inline:0;display:block}
+.gl .offer-test .ot-wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.gl .offer-test .intro{display:flex;flex-direction:column;gap:18px;max-width:760px}
+.gl .offer-test .sim{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:rgba(179,174,203,.14);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.gl .offer-test .sim i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+.gl .offer-test h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.gl .offer-test h1 em{font-style:normal;color:var(--mint)}
+.gl .offer-test .lede{color:var(--dim);font-size:18px;margin:0;max-width:62ch}
+.gl .offer-test .block{display:flex;flex-direction:column;gap:20px}
+.gl .offer-test .label{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:0}
+.gl .offer-test h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0;text-wrap:balance}
+.gl .offer-test .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.gl .offer-test .method li{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.gl .offer-test .method b{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.2}
+.gl .offer-test .method span{color:var(--dim);font-size:15.5px;line-height:1.5}
+.gl .offer-test .legend{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;font-weight:600;list-style:none;margin:0;padding:0}
+.gl .offer-test .legend li{display:flex;align-items:center;gap:8px}
+.gl .offer-test .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.gl .offer-test .sw.a{background:var(--violet)}
+.gl .offer-test .sw.b{background:var(--mint)}
+.gl .offer-test .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gl .offer-test .ot-panel{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);min-width:0}
+.gl .offer-test .ot-panel h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;margin:0}
+.gl .offer-test .tag{align-self:flex-start;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.gl .offer-test .tag.n{background:rgba(179,174,203,.16);color:var(--text)}
+.gl .offer-test .tag.y{background:rgba(0,229,181,.14);color:var(--mint)}
+.gl .offer-test .note{color:var(--dim);font-size:15.5px;margin:0}
+.gl .offer-test .note b{color:var(--text)}
+.gl .offer-test .chart{position:relative;height:240px;margin:28px 0 0 36px;border-bottom:1px solid rgba(255,255,255,.3);display:flex;align-items:flex-end}
+.gl .offer-test .ticks{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.gl .offer-test .ticks li{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.gl .offer-test .ticks span{position:absolute;right:calc(100% + 8px);top:-10px;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.gl .offer-test .grp{flex:1;height:100%;display:flex;justify-content:center;align-items:flex-end;gap:6px;position:relative}
+.gl .offer-test .bar{position:relative;border-radius:7px 7px 0 0;width:clamp(18px,4vw,34px)}
+.gl .offer-test .bar.a{background:var(--violet)}
+.gl .offer-test .bar.b{background:var(--mint)}
+.gl .offer-test .bar span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl .offer-test .chart.big .bar{width:clamp(70px,14vw,130px)}
+.gl .offer-test .chart.big .bar span{font-family:var(--display);font-size:24px;line-height:1.1;text-align:center}
+.gl .offer-test .chart.big .bar small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--dim)}
+.gl .offer-test .xl{display:flex;margin-left:36px;color:var(--dim);font-size:14px;font-weight:600}
+.gl .offer-test .xl span{flex:1;text-align:center}
+.gl .offer-test .gaps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;margin:0;padding:0}
+.gl .offer-test .gaps li{font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.07);border-radius:8px;padding:2px 10px;font-size:15px}
+.gl .offer-test .rule{list-style:none;margin:0;padding:0}
+.gl .offer-test .rule li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.gl .offer-test .rule li:first-child{border-top:0;padding-top:4px}
+.gl .offer-test .rule p{margin:0;font-weight:600;line-height:1.35}
+.gl .offer-test .rule small{display:block;font-weight:400;color:var(--dim);font-size:14.5px;margin-top:3px;font-variant-numeric:tabular-nums}
+.gl .offer-test .no{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;padding:4px 12px;border-radius:999px;background:rgba(179,174,203,.16)}
+.gl .offer-test .verdict{margin-top:auto;background:rgba(255,255,255,.06);border-radius:12px;padding:14px 18px;font-size:16px}
+.gl .offer-test .verdict b{font-family:var(--display)}
+.gl .offer-test .models{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.gl .offer-test .models li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 14px;align-items:center}
+.gl .offer-test .models .name{font-weight:600;font-size:15px}
+.gl .offer-test .track{position:relative;height:28px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%)}
+.gl .offer-test .track::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:rgba(255,255,255,.45)}
+.gl .offer-test .mbar{position:absolute;top:0;height:100%;background:var(--blue);border-radius:5px}
+.gl .offer-test .mbar span{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl .offer-test .models .sub{grid-column:2;color:var(--dim);font-size:13.5px;line-height:1.4}
+.gl .offer-test .axis{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px}
+.gl .offer-test .axis div{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.gl .offer-test .take{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-top:1px solid var(--line);padding-top:32px}
+.gl .offer-test .take p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.15;text-wrap:balance}
+.gl .offer-test .take p em{font-style:normal;color:var(--mint)}
+.gl .offer-test .cost{text-align:right;color:var(--dim);font-size:14.5px;line-height:1.4}
+.gl .offer-test .cost b{display:block;font-family:var(--display);font-size:32px;color:var(--text)}
+.gl .offer-test .caveats{color:var(--dim);font-size:15px;max-width:80ch;margin:-28px 0 0}
+.gl .offer-test .caveats b{color:var(--text)}
+.gl .offer-test .sw.h{background:var(--violet)}
+.gl .offer-test .sw.s{background:var(--mint)}
+.gl .offer-test a{color:var(--mint);text-underline-offset:3px}
+.gl .offer-test .versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.gl .offer-test .versions li{border-top:2px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.gl .offer-test .versions b{font-family:var(--display);font-size:19px;font-weight:700}
+.gl .offer-test .versions span{color:var(--dim);font-size:15px;line-height:1.5}
+.gl .offer-test .versions .base{border-top-color:var(--dim)}
+.gl .offer-test .div{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.gl .offer-test .div>li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center}
+.gl .offer-test .div .name{font-weight:600;font-size:15px;line-height:1.3}
+.gl .offer-test .dbars{display:flex;flex-direction:column;gap:5px}
+.gl .offer-test .dtrack{position:relative;height:18px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%)}
+.gl .offer-test .dtrack::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:rgba(255,255,255,.45)}
+.gl .offer-test .db{position:absolute;top:0;height:100%;border-radius:4px;min-width:3px}
+.gl .offer-test .db.h{background:var(--violet)}
+.gl .offer-test .db.s{background:var(--mint)}
+.gl .offer-test .db span{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl .offer-test .daxis{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px}
+.gl .offer-test .daxis div{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.gl .offer-test .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.gl .offer-test .facts li{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.gl .offer-test .facts b{font-family:var(--display);font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.gl .offer-test .facts span{color:var(--dim);font-size:15px}
+.gl .offer-test .takes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.gl .offer-test .takes li{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,26px);line-height:1.25;padding-left:22px;position:relative;text-wrap:balance}
+.gl .offer-test .takes li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.gl .offer-test .ot-panel p.body{margin:0;color:var(--dim);font-size:15.5px}
+.gl .offer-test .ot-panel p.body b{color:var(--text)}
+.gl .offer-test .back{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;color:var(--dim);font-size:15.5px;border-top:1px solid var(--line);padding-top:24px}
+.gl .offer-test .pct{font-style:normal}
+@media (max-width:420px){
+  .gl .offer-test .chart .pct{display:none}
+  .gl .offer-test .chart .bar span{font-size:12px}
+  .gl .offer-test .chart .grp{gap:3px}
+  .gl .offer-test .chart{margin-left:28px}
+  .gl .offer-test .xl{margin-left:28px;font-size:12.5px}
+}
+@media (max-width:760px){
+  .gl .offer-test .facts{grid-template-columns:minmax(0,1fr)}
+  .gl .offer-test .div>li,.gl .offer-test .daxis{grid-template-columns:84px minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .gl .offer-test{padding-block:56px 64px}
+  .gl .offer-test .ot-wrap{gap:44px}
+  .gl .offer-test .pair{grid-template-columns:minmax(0,1fr)}
+  .gl .offer-test .ot-panel{padding:22px 20px}
+  .gl .offer-test .take{grid-template-columns:minmax(0,1fr)}
+  .gl .offer-test .cost{text-align:left}
+  .gl .offer-test .models li,.gl .offer-test .axis{grid-template-columns:96px minmax(0,1fr)}
+}

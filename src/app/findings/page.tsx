@@ -17,6 +17,12 @@ type Finding = { title: string; text: string; href: string; kind: string };
 const findings: Finding[] = [
   {
     kind: 'Experiment',
+    title: 'Lowering the risk of saying yes helped more than more proof',
+    text: 'A follow-up to our privacy section study. This time we ran a simulated focus group on five versions of our consulting offer to see which changes moved small-business owners toward a call.',
+    href: '/findings/offer-test',
+  },
+  {
+    kind: 'Experiment',
     title: 'A privacy section removes the worry, but it doesn’t win the sale',
     text: 'We asked 75 AI small-business owner personas to read our consulting offer with and without a privacy section. Privacy worries dropped every time. Bookings didn’t move.',
     href: '/findings/privacy-section-study',
