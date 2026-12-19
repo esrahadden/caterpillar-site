@@ -18,7 +18,7 @@ export function HeatmapLines({ f = 'all' }: { f?: Filter }) {
   return (
     <div className="space-y-2">
       <p className="text-sm text-gray-500">Models that ran at least two rounds. Does a model hold up as the work gets harder, more legal, more hands-on?</p>
-      <LineChart lines={lines} xLabels={ROUNDS.map((r) => `${r.id} ${r.name}`)} min={3.5} max={5} legend={KIND_LEGEND} />
+      <LineChart alt="Scores across the rounds for models that ran at least two, line chart. Same numbers in the Table view." lines={lines} xLabels={ROUNDS.map((r) => `${r.id} ${r.name}`)} min={3.5} max={5} legend={KIND_LEGEND} />
     </div>
   );
 }
@@ -57,31 +57,31 @@ function valueRows(items: V[]) {
     .sort((a, b) => b.value - a.value);
 }
 
-function ValueChart({ items, legend }: { items: V[]; legend: { color: string; label: string }[] }) {
+function ValueChart({ alt, items, legend }: { alt: string; items: V[]; legend: { color: string; label: string }[] }) {
   return (
     <div className="space-y-2">
       <p className="text-sm text-gray-500">Bang for buck: score per dollar, with the best value set to 100. High value doesn&rsquo;t mean high quality, so check the score next to it.</p>
-      <BarChart rows={valueRows(items)} min={0} max={100} legend={legend} />
+      <BarChart alt={alt} rows={valueRows(items)} min={0} max={100} legend={legend} />
     </div>
   );
 }
 
 export function ImageValue({ f = 'all' }: { f?: Filter }) {
   const items = useSel(IMAGE_GEN, f).map((r) => ({ label: r[0], score: r[1], cost: money(r[8] as string), color: OPEN_IMAGE.has(r[0]) ? CYAN : PURPLE, scoreText: r[1].toFixed(2), costText: `${r[8]}/image` }));
-  return <ValueChart items={items} legend={[{ color: PURPLE, label: 'Closed' }, { color: CYAN, label: 'Open weights' }]} />;
+  return <ValueChart alt="Image generator score per dollar, bar chart." items={items} legend={[{ color: PURPLE, label: 'Closed' }, { color: CYAN, label: 'Open weights' }]} />;
 }
 
 export function WriterValue({ f = 'all' }: { f?: Filter }) {
   const items = useSel(PROMPT_WRITERS, f).filter((r) => r[6].startsWith('$')).map((r) => ({ label: r[0], score: r[1], cost: money(r[6]), color: OPEN_WRITERS.has(r[0]) ? CYAN : PURPLE, scoreText: r[1].toFixed(2), costText: `${r[6]}/prompt` }));
-  return <ValueChart items={items} legend={FO_LEGEND} />;
+  return <ValueChart alt="Prompt writer score per dollar, bar chart." items={items} legend={FO_LEGEND} />;
 }
 
 export function CodingValue({ f = 'all' }: { f?: Filter }) {
   const items = useSel(CODING, f).filter((r) => r[2] != null && r[7].startsWith('$')).map(([n, open, s, , , , , cost]) => ({ label: n, score: s as number, cost: money(cost), color: open ? CYAN : PURPLE, scoreText: (s as number).toFixed(2), costText: cost }));
-  return <ValueChart items={items} legend={FO_LEGEND} />;
+  return <ValueChart alt="Coding score per dollar by model, bar chart." items={items} legend={FO_LEGEND} />;
 }
 
 export function SweValue({ f = 'all' }: { f?: Filter }) {
   const items = useSel(SWE_SCATTER, f).map((d) => ({ label: d.n, score: d.fixed, cost: d.cost, color: d.frontier ? PURPLE : CYAN, scoreText: `${d.fixed}/5 fixed`, costText: `$${d.cost.toFixed(2)}` }));
-  return <ValueChart items={items} legend={FO_LEGEND} />;
+  return <ValueChart alt="SWE-bench issues fixed per dollar by model, bar chart." items={items} legend={FO_LEGEND} />;
 }

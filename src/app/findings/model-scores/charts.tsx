@@ -39,7 +39,7 @@ export function niceTicks(min: number, max: number) {
 export type Bar ={ label: string; value: number; color: string; text?: string; group?: string };
 
 // Horizontal bars. Rows with a new `group` get a small header above them.
-export function BarChart({ rows, min, max, legend, unit = '' }: { rows: Bar[]; min: number; max: number; legend?: { color: string; label: string }[]; unit?: string }) {
+export function BarChart({ alt, rows, min, max, legend, unit = '' }: { alt: string; rows: Bar[]; min: number; max: number; legend?: { color: string; label: string }[]; unit?: string }) {
   if (rows.length === 0) return <EmptyPicks />;
   const W = 900, L = 200, R = 150, rowH = 30, groupH = 26;
   let yCursor = 10;
@@ -55,7 +55,7 @@ export function BarChart({ rows, min, max, legend, unit = '' }: { rows: Bar[]; m
   const ticks = Array.from({ length: 5 }, (_, i) => min + ((max - min) * i) / 4);
   return (
     <Shell legend={legend}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[560px] h-auto" role="img">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[560px] h-auto" role="img" aria-label={alt}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={4} y2={H - 26} stroke={GRID} />
@@ -88,9 +88,9 @@ export type Point = { label: string; x: number; y: number; color: string };
 
 // Score vs cost. Log x axis; labels alternate above/below to limit overlap.
 export function ScatterChart({
-  points, xLabel, yLabel, yMin, yMax, xTicks, legend, note = 'Top left = better for less money', yFormat = (v: number) => v.toFixed(1),
+  alt, points, xLabel, yLabel, yMin, yMax, xTicks, legend, note = 'Top left = better for less money', yFormat = (v: number) => v.toFixed(1),
 }: {
-  points: Point[]; xLabel: string; yLabel: string; yMin: number; yMax: number; xTicks: number[];
+  alt: string; points: Point[]; xLabel: string; yLabel: string; yMin: number; yMax: number; xTicks: number[];
   legend?: { color: string; label: string }[]; note?: string; yFormat?: (v: number) => string;
 }) {
   if (points.length === 0) return <EmptyPicks />;
@@ -118,7 +118,7 @@ export function ScatterChart({
   return (
     <Shell legend={legend ? [...legend] : undefined}>
       {note && <p className="font-mono text-xs text-gray-500 -mt-1 mb-2">{note}</p>}
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[560px] h-auto" role="img">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[560px] h-auto" role="img" aria-label={alt}>
         {yTicks.map((t) => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={GRID} />
@@ -149,7 +149,7 @@ export function ScatterChart({
 export type DotRow = { label: string; sub?: string; subColor?: string; points: { v: number; color: string; name: string }[] };
 
 // One row per item, a dot per series on a shared axis, joined by a line.
-export function DotRows({ rows, min, max, legend, labelW = 200 }: { rows: DotRow[]; min: number; max: number; legend?: { color: string; label: string }[]; labelW?: number }) {
+export function DotRows({ alt, rows, min, max, legend, labelW = 200 }: { alt: string; rows: DotRow[]; min: number; max: number; legend?: { color: string; label: string }[]; labelW?: number }) {
   if (rows.length === 0) return <EmptyPicks />;
   const W = 900, L = labelW, R = 40, T = 16, rowH = 40;
   const H = T + rows.length * rowH + 30;
@@ -157,7 +157,7 @@ export function DotRows({ rows, min, max, legend, labelW = 200 }: { rows: DotRow
   const ticks = Array.from({ length: Math.round((max - min) / 0.1) + 1 }, (_, i) => min + i * 0.1).filter((_, i, a) => a.length <= 9 || i % 2 === 0);
   return (
     <Shell legend={legend}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px] h-auto" role="img">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px] h-auto" role="img" aria-label={alt}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={T - 8} y2={H - 26} stroke={GRID} />
@@ -188,7 +188,7 @@ export function DotRows({ rows, min, max, legend, labelW = 200 }: { rows: DotRow
 export type Line = { label: string; color: string; values: (number | null)[] };
 
 // Score across categories (x), one line per item, labels at the right end.
-export function LineChart({ lines, xLabels, min, max, legend }: { lines: Line[]; xLabels: string[]; min: number; max: number; legend?: { color: string; label: string }[] }) {
+export function LineChart({ alt, lines, xLabels, min, max, legend }: { alt: string; lines: Line[]; xLabels: string[]; min: number; max: number; legend?: { color: string; label: string }[] }) {
   if (lines.length === 0) return <EmptyPicks />;
   const W = 900, L = 90, R = 200, T = 20, B = 50, H = 520;
   const x = (i: number) => L + (i / (xLabels.length - 1)) * (W - L - R);
@@ -208,7 +208,7 @@ export function LineChart({ lines, xLabels, min, max, legend }: { lines: Line[];
   }
   return (
     <Shell legend={legend}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px] h-auto" role="img">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px] h-auto" role="img" aria-label={alt}>
         {niceTicks(min, max).map((t) => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={GRID} />

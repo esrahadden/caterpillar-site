@@ -266,7 +266,7 @@ export default function ScoresBody() {
       <div className="sticky top-0 z-30 backdrop-blur-md bg-black/40 border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center space-x-2 shrink-0">
-            <Image src="/logos/caterpillar-logo.png" alt="Caterpillar AI Consulting" width={32} height={32} className="rounded-lg" />
+            <Image src="/logos/caterpillar-logo.png" alt="" width={32} height={32} className="rounded-lg" />
             <span className="text-sm sm:text-lg font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Caterpillar AI Consulting</span>
           </Link>
           <Link
@@ -338,7 +338,7 @@ export default function ScoresBody() {
           title="Every model, every round"
           sub="Overall score per round. Each round used different tests and judges, so compare across a row with care. Round 1 is everyday work, round 2 the same jobs made harder, round 3 legal work, round 4 office files and admin with tools."
         >
-          <ViewSwitch label="Every model, every round" views={{ Table: tri(HeatmapTable), Bars: tri(HeatmapBars), Dots: tri(HeatmapDots), Lines: tri(HeatmapLines), Spider: tri(HeatmapSpider) }} />
+          <ViewSwitch label="Model scores by round" views={{ Table: tri(HeatmapTable), Bars: tri(HeatmapBars), Dots: tri(HeatmapDots), Lines: tri(HeatmapLines), Spider: tri(HeatmapSpider) }} />
           <p className="text-gray-400 max-w-3xl leading-relaxed">
             Added Nov 13: Qwen 4 Max Preview, still a preview model, run on a Qwen Cloud plan. It came within 0.01 of the top
             score on the harder round, but lost points on round 1 client emails for adding details that weren't in the notes.

@@ -26,7 +26,7 @@ export function HeatmapBars({ f = 'all' }: { f?: Filter }) {
   return (
     <div className="space-y-2">
       <p className="text-sm text-gray-500">Average across the rounds each model ran. Models that only ran the easier rounds can look better than they are.</p>
-      <BarChart rows={rows} min={2} max={5} legend={KIND_LEGEND} />
+      <BarChart alt="Average score by model across the rounds each one ran, bar chart." rows={rows} min={2} max={5} legend={KIND_LEGEND} />
     </div>
   );
 }
@@ -38,7 +38,7 @@ export function HeatmapDots({ f = 'all' }: { f?: Filter }) {
     subColor: KIND_HEX[k],
     points: s.flatMap((v, j) => (v == null ? [] : [{ v, color: ROUND_COLORS[j], name: ROUNDS[j].name }])),
   }));
-  return <DotRows rows={rows} min={3.5} max={5} labelW={210} legend={ROUNDS.map((r, j) => ({ color: ROUND_COLORS[j], label: `${r.id} ${r.name}` }))} />;
+  return <DotRows alt="Scores by model, one dot per round, dot chart. Same numbers in the Table view." rows={rows} min={3.5} max={5} labelW={210} legend={ROUNDS.map((r, j) => ({ color: ROUND_COLORS[j], label: `${r.id} ${r.name}` }))} />;
 }
 
 // ---- Open vs frontier ----
@@ -76,7 +76,7 @@ export function GapBars() {
     { group: g.round, label: `Open: ${g.open[0]}`, value: g.open[1], color: CYAN },
     { group: g.round, label: `Mac: ${g.local[0]}`, value: g.local[1], color: GREEN },
   ]);
-  return <BarChart rows={rows} min={4} max={5} legend={[...FO_LEGEND, { color: GREEN, label: 'Runs on a Mac' }]} />;
+  return <BarChart alt="Best frontier, open-weights and Mac model scores in each round, bar chart. Same numbers in the Table view." rows={rows} min={4} max={5} legend={[...FO_LEGEND, { color: GREEN, label: 'Runs on a Mac' }]} />;
 }
 export function GapDots() {
   const rows = GAP.map((g) => ({
@@ -87,47 +87,47 @@ export function GapDots() {
       { v: g.frontier[1], color: PURPLE, name: `Frontier: ${g.frontier[0]}` },
     ],
   }));
-  return <DotRows rows={rows} min={4.3} max={5} legend={[{ color: PURPLE, label: 'Best frontier' }, { color: CYAN, label: 'Best open weights' }, { color: GREEN, label: 'Qwen3.8 27B (runs on a Mac)' }]} />;
+  return <DotRows alt="Gap between the best frontier, open-weights and Mac models in each round, dot chart. Same numbers in the Table view." rows={rows} min={4.3} max={5} legend={[{ color: PURPLE, label: 'Best frontier' }, { color: CYAN, label: 'Best open weights' }, { color: GREEN, label: 'Qwen3.8 27B (runs on a Mac)' }]} />;
 }
 
 // ---- Image generators ----
 export function ImageBars({ f = 'all' }: { f?: Filter }) {
   const rows = useSel(IMAGE_GEN, f).map(([n, s]) => ({ label: n, value: s, color: OPEN_IMAGE.has(n) ? CYAN : PURPLE }));
-  return <BarChart rows={rows} min={3.5} max={5} legend={[{ color: PURPLE, label: 'Closed' }, { color: CYAN, label: 'Open weights' }]} />;
+  return <BarChart alt="Image generator scores, bar chart. Same numbers in the Table view." rows={rows} min={3.5} max={5} legend={[{ color: PURPLE, label: 'Closed' }, { color: CYAN, label: 'Open weights' }]} />;
 }
 export function ImageDots({ f = 'all' }: { f?: Filter }) {
   const pts = useSel(IMAGE_GEN, f).map((r) => ({ label: `${r[0]} · ${r[8]}`, x: money(r[8] as string), y: r[1], color: OPEN_IMAGE.has(r[0]) ? CYAN : PURPLE }));
-  return <ScatterChart points={pts} xLabel="Cost per image (log scale)" yLabel="Score" yMin={3.9} yMax={4.7} xTicks={[0.01, 0.03, 0.1, 0.2]} legend={[{ color: PURPLE, label: 'Closed' }, { color: CYAN, label: 'Open weights' }]} yFormat={(v) => v.toFixed(2)} />;
+  return <ScatterChart alt="Image generator score against cost per image, scatter chart. Same numbers in the Table view." points={pts} xLabel="Cost per image (log scale)" yLabel="Score" yMin={3.9} yMax={4.7} xTicks={[0.01, 0.03, 0.1, 0.2]} legend={[{ color: PURPLE, label: 'Closed' }, { color: CYAN, label: 'Open weights' }]} yFormat={(v) => v.toFixed(2)} />;
 }
 
 // ---- Prompt writers ----
 export function WriterBars({ f = 'all' }: { f?: Filter }) {
   const rows = useSel(PROMPT_WRITERS, f).map(([n, s]) => ({ label: n, value: s, color: n.startsWith('No writer') ? GRAY : OPEN_WRITERS.has(n) ? CYAN : PURPLE }));
-  return <BarChart rows={rows} min={3.5} max={4.5} legend={[...FO_LEGEND, { color: GRAY, label: 'No writer (raw brief)' }]} />;
+  return <BarChart alt="Prompt writer scores, bar chart. Same numbers in the Table view." rows={rows} min={3.5} max={4.5} legend={[...FO_LEGEND, { color: GRAY, label: 'No writer (raw brief)' }]} />;
 }
 export function WriterDots({ f = 'all' }: { f?: Filter }) {
   const pts = useSel(PROMPT_WRITERS, f).filter((r) => r[6].startsWith('$')).map((r) => ({
     label: `${r[0]} · ${r[6]}`, x: money(r[6]), y: r[1], color: OPEN_WRITERS.has(r[0]) ? CYAN : PURPLE,
   }));
-  return <ScatterChart points={pts} xLabel="Cost per prompt (log scale)" yLabel="Score" yMin={3.6} yMax={4.5} xTicks={[0.0002, 0.001, 0.005, 0.02]} legend={FO_LEGEND} note="Top left = better for less money. The raw brief (no writer) scored 3.99." yFormat={(v) => v.toFixed(2)} />;
+  return <ScatterChart alt="Prompt writer score against cost per prompt, scatter chart. Same numbers in the Table view." points={pts} xLabel="Cost per prompt (log scale)" yLabel="Score" yMin={3.6} yMax={4.5} xTicks={[0.0002, 0.001, 0.005, 0.02]} legend={FO_LEGEND} note="Top left = better for less money. The raw brief (no writer) scored 3.99." yFormat={(v) => v.toFixed(2)} />;
 }
 
 // ---- Coding ----
 export function CodingBars({ f = 'all' }: { f?: Filter }) {
   const rows = useSel(CODING, f).filter((r) => r[2] != null).map(([n, open, s]) => ({ label: n, value: s as number, color: open ? CYAN : PURPLE }));
-  return <BarChart rows={rows} min={4} max={5} legend={FO_LEGEND} />;
+  return <BarChart alt="Coding scores by model, bar chart. Same numbers in the Table view." rows={rows} min={4} max={5} legend={FO_LEGEND} />;
 }
 export function CodingDots({ f = 'all' }: { f?: Filter }) {
   const pts = useSel(CODING, f).filter((r) => r[2] != null && r[7].startsWith('$')).map(([n, open, s, , , , , cost]) => ({ label: `${n} · ${cost}`, x: money(cost), y: s as number, color: open ? CYAN : PURPLE }));
-  return <ScatterChart points={pts} xLabel="Cost for the whole coding round (log scale)" yLabel="Overall score" yMin={4.4} yMax={5.05} xTicks={[0.2, 0.5, 1, 2, 5, 10]} legend={FO_LEGEND} yFormat={(v) => v.toFixed(2)} />;
+  return <ScatterChart alt="Coding score against cost for the round, scatter chart. Same numbers in the Table view." points={pts} xLabel="Cost for the whole coding round (log scale)" yLabel="Overall score" yMin={4.4} yMax={5.05} xTicks={[0.2, 0.5, 1, 2, 5, 10]} legend={FO_LEGEND} yFormat={(v) => v.toFixed(2)} />;
 }
 
 // ---- SWE-bench ----
 export function SweBars({ f = 'all' }: { f?: Filter }) {
   const rows = useSel(SWE, f).map(([n, open, fixed, , , cost]) => ({ label: n, value: Number(fixed[0]), color: open ? CYAN : PURPLE, text: `${fixed} · ${cost}` }));
-  return <BarChart rows={rows} min={0} max={5} legend={FO_LEGEND} />;
+  return <BarChart alt="SWE-bench issues fixed by model, bar chart. Same numbers in the Table view." rows={rows} min={0} max={5} legend={FO_LEGEND} />;
 }
 export function SweDots({ f = 'all' }: { f?: Filter }) {
   const pts = useSel(SWE_SCATTER, f).map((d) => ({ label: `${d.n} · $${d.cost.toFixed(2)}`, x: d.cost, y: d.fixed, color: d.frontier ? PURPLE : CYAN }));
-  return <ScatterChart points={pts} xLabel="Cost to attempt all 5 issues (log scale)" yLabel="Issues fixed" yMin={0} yMax={5} xTicks={[0.05, 0.1, 0.5, 1, 5]} legend={FO_LEGEND} note="Top left = more fixed for less money" yFormat={(v) => v.toFixed(0)} />;
+  return <ScatterChart alt="SWE-bench issues fixed against total cost, scatter chart. Same numbers in the Table view." points={pts} xLabel="Cost to attempt all 5 issues (log scale)" yLabel="Issues fixed" yMin={0} yMax={5} xTicks={[0.05, 0.1, 0.5, 1, 5]} legend={FO_LEGEND} note="Top left = more fixed for less money" yFormat={(v) => v.toFixed(0)} />;
 }
