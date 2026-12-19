@@ -93,7 +93,7 @@ function Table({ head, children, alignRightFrom = 1, sortable = true, label }: {
   return (
     <div className="space-y-3">
       {sortable && cols.bar}
-      <div className="overflow-x-auto glass rounded-2xl" tabIndex={0} role="region" aria-label={`${label ?? viewLabel} table`}>
+      <div className="overflow-x-auto glass rounded-2xl scroll-region" tabIndex={0} role="region" aria-label={`${label ?? viewLabel} table`}>
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-white/10">
@@ -159,7 +159,7 @@ function HeatmapTable({ f = 'all' }: { f?: Filter }) {
               under 4.0 → 4.8+
             </span>
           </div>
-          <div className="overflow-x-auto glass rounded-2xl p-4" tabIndex={0} role="region" aria-label="Every model, every round table">
+          <div className="overflow-x-auto glass rounded-2xl p-4 scroll-region" tabIndex={0} role="region" aria-label="Scores for every model in every round">
             <table className="w-full tabular-nums">
               <thead>
                 <tr>

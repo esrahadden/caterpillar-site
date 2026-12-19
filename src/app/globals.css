@@ -143,6 +143,12 @@ body {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
+/* Sideways-scrolling tables and charts: focus ring drawn inside the box so it never clips */
+.scroll-region:focus-visible {
+  outline: 2px solid #99c8ff;
+  outline-offset: -2px;
+}
+
 /* Section spacing */
 .section-premium {
   padding-top: 8rem;
