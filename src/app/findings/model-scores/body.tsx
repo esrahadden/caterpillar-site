@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Fragment, type ReactNode } from 'react';
-import ViewSwitch from './ViewSwitch';
+import { Fragment, useContext, type ReactNode } from 'react';
+import ViewSwitch, { ViewLabel } from './ViewSwitch';
 import JobPicker from './JobPicker';
 import LeadForm from '@/components/LeadForm';
 import { EmptyPicks, ModelPicker, PickNote, SortButton, useColumns, useRowSwitches, useSortedRows } from './picks';
@@ -84,7 +84,8 @@ function Section({ title, sub, children }: { title: string; sub?: ReactNode; chi
   );
 }
 
-function Table({ head, children, alignRightFrom = 1, sortable = true }: { head: string[]; children: ReactNode; alignRightFrom?: number; sortable?: boolean }) {
+function Table({ head, children, alignRightFrom = 1, sortable = true, label }: { head: string[]; children: ReactNode; alignRightFrom?: number; sortable?: boolean; label?: string }) {
+  const viewLabel = useContext(ViewLabel);
   const { rows, header } = useSortedRows(children);
   const cols = useColumns(head);
   const sw = useRowSwitches();
@@ -92,7 +93,7 @@ function Table({ head, children, alignRightFrom = 1, sortable = true }: { head: 
   return (
     <div className="space-y-3">
       {sortable && cols.bar}
-      <div className="overflow-x-auto glass rounded-2xl">
+      <div className="overflow-x-auto glass rounded-2xl" tabIndex={0} role="region" aria-label={`${label ?? viewLabel} table`}>
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-white/10">
@@ -158,7 +159,7 @@ function HeatmapTable({ f = 'all' }: { f?: Filter }) {
               under 4.0 → 4.8+
             </span>
           </div>
-          <div className="overflow-x-auto glass rounded-2xl p-4">
+          <div className="overflow-x-auto glass rounded-2xl p-4" tabIndex={0} role="region" aria-label="Every model, every round table">
             <table className="w-full tabular-nums">
               <thead>
                 <tr>
@@ -371,7 +372,7 @@ export default function ScoresBody() {
         </div>
 
         <Section title="Which model for which job">
-          <Table head={['Job', 'Best', 'Value (API)', 'Runs locally', 'Call', 'Why']} alignRightFrom={99} sortable={false}>
+          <Table head={['Job', 'Best', 'Value (API)', 'Runs locally', 'Call', 'Why']} alignRightFrom={99} sortable={false} label="Which model for which job">
             {JOBS.map((g) => (
               <Fragment key={g.group}>
                 <tr>
@@ -502,7 +503,7 @@ export default function ScoresBody() {
           title="Bookkeeping: bank statements"
           sub="A made-up year for a solo marketing consultant filing a US Schedule C: 12 monthly statements for a checking account and a credit card, 523 transactions in all. Each model read one month at a time, with the previous month for comparison, and had to categorize every line, pick out the business write-offs, send unclear items to review, flag anything odd and total the month. The traps: card payments and savings transfers, Venmo to a friend, refunds, duplicate charges, a $1 test charge followed by $489 of fraud, subscription price rises, business and family trips, half-deductible meals and phone, and gray items like home internet, health premiums and Amazon orders. Scored automatically against a planted answer key."
         >
-          <Table head={['Model', 'Score', 'Categories right', 'Write-offs found / correct', 'Gray items to review', 'Problems caught', '$ for 12 months']}>
+          <Table head={['Model', 'Score', 'Categories right', 'Write-offs found / correct', 'Gray items to review', 'Problems caught', '$ for 12 months']} label="Bookkeeping results">
             {sel(BANK, 'all').map(([m, open, ...c]) => (
               <tr key={m} className="border-t border-white/5">
                 <td className="px-4 py-3 font-semibold text-white whitespace-nowrap">

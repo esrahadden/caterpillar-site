@@ -1,4 +1,6 @@
+import { useContext } from 'react';
 import { EmptyPicks } from './picks';
+import { ViewLabel } from './ViewSwitch';
 
 // SVG charts for the scores page, styled for the dark Caterpillar theme.
 
@@ -9,8 +11,9 @@ export const GRAY = '#9ca3af';
 const GRID = 'rgba(255,255,255,0.08)';
 
 function Shell({ legend, children }: { legend?: { color: string; label: string }[]; children: React.ReactNode }) {
+  const label = useContext(ViewLabel);
   return (
-    <div className="glass rounded-2xl p-5 overflow-x-auto">
+    <div className="glass rounded-2xl p-5 overflow-x-auto" tabIndex={0} role="region" aria-label={`${label} chart`}>
       {legend && (
         <div className="flex flex-wrap gap-5 mb-3 font-mono text-xs text-gray-300">
           {legend.map((l) => (

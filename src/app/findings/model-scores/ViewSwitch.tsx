@@ -1,6 +1,6 @@
 'use client';
 
-import { isValidElement, useState, type ReactNode } from 'react';
+import { createContext, isValidElement, useState, type ReactNode } from 'react';
 import { PickNote } from './picks';
 
 const ICONS: Record<string, string> = { Table: '▦', Bars: '▤', Dots: '⁘', Lines: '⟋', Value: '$', Spider: '✳' };
@@ -46,6 +46,9 @@ function Pills<T extends string>({ label, items, value, onChange, big }: { label
   );
 }
 
+// Names the scrollable table or chart inside a switch for screen readers.
+export const ViewLabel = createContext('Model scores');
+
 // Big, obvious view switch plus a frontier / open-weights filter.
 export default function ViewSwitch({ label, views }: { label: string; views: Record<string, View> }) {
   const names = Object.keys(views);
@@ -60,7 +63,9 @@ export default function ViewSwitch({ label, views }: { label: string; views: Rec
         {hasFilter && <Pills label="Show" items={FILTERS} value={filter} onChange={setFilter} />}
         <PickNote />
       </div>
-      <div role="tabpanel">{isTri(current) ? current[filter] : current}</div>
+      <div role="tabpanel">
+        <ViewLabel.Provider value={label}>{isTri(current) ? current[filter] : current}</ViewLabel.Provider>
+      </div>
     </div>
   );
 }
